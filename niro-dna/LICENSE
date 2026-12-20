@@ -1,0 +1,28 @@
+# Licence
+
+Copyright (c) 2026 Issam Kilani (BLANAZI / Lalizatech). All rights reserved.
+
+This pack is not open source. It is Issam Kilani's own working material, built from his
+own repositories, and it is meant for his own use and for people he gives it to.
+
+You may read it, use it on your own projects, and adapt the skills for your own use.
+You may not sell it, republish it as your own product, or present it as a template you
+authored.
+
+## Third-party material
+
+The pack contains no third-party code or prose. Where a structural idea was adopted from
+another public project (a marketplace manifest, a router skill, a verification section),
+the README names that project and links it. Those projects carry their own licences:
+
+- Anthropic `anthropics/skills` — per-skill terms, several Apache 2.0, the document skills
+  under a separate proprietary licence. Nothing copied.
+- Jesse Vincent `obra/superpowers` — MIT. Nothing copied.
+- Matt Pocock `mattpocock/skills` — MIT. Nothing copied.
+- Seth Hobson `wshobson/agents` — MIT. Nothing copied.
+
+## The code excerpts in references/
+
+Every excerpt comes from Issam Kilani's own repositories under `github.com/Lalizatech`.
+They are printed with their file path and line numbers so the original stays the source of
+truth. The repository they came from is the licence holder for that code.

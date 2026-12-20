@@ -1,0 +1,13 @@
+{
+  "name": "niro-dna",
+  "version": "2.0.0",
+  "description": "Issam Kilani's build DNA: twelve skills and a reviewer agent covering the canvas mascot, voice-synced captions, Darija multilingual, honest portfolio content, pitch one-pagers, token gates, the house MVP stack, approve-before-act agents, screenshot QA, Moroccan money rules and Darija docs.",
+  "author": {
+    "name": "Issam Kilani",
+    "url": "https://github.com/Lalizatech"
+  },
+  "homepage": "https://github.com/Lalizatech",
+  "repository": "https://github.com/Lalizatech",
+  "license": "Proprietary",
+  "keywords": ["darija", "morocco", "portfolio", "canvas", "elevenlabs", "supabase", "playwright", "design-tokens", "approval", "i18n"]
+}

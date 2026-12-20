@@ -1,0 +1,26 @@
+{
+  "name": "niro-dna-superpowers",
+  "owner": {
+    "name": "Issam Kilani",
+    "url": "https://github.com/Lalizatech"
+  },
+  "description": "Two plugins in one marketplace: Issam Kilani's build DNA, and Superpowers by Jesse Vincent vendored under MIT.",
+  "plugins": [
+    {
+      "name": "niro-dna",
+      "source": "./niro-dna",
+      "version": "2.0.0",
+      "description": "Issam Kilani's build DNA: twelve skills and a reviewer agent covering the canvas mascot, voice-synced captions, Darija multilingual, honest portfolio content, pitch one-pagers, token gates, the house MVP stack, approve-before-act agents, screenshot QA, Moroccan money rules and Darija docs.",
+      "category": "engineering",
+      "keywords": ["darija", "morocco", "portfolio", "canvas", "elevenlabs", "supabase", "playwright"]
+    },
+    {
+      "name": "superpowers",
+      "source": "./vendor/superpowers",
+      "version": "7.1.0",
+      "description": "Superpowers by Jesse Vincent, vendored unmodified under the MIT licence: fifteen skills that make a coding agent brainstorm, plan, test and review before it writes. Not Issam's work.",
+      "category": "engineering",
+      "keywords": ["tdd", "debugging", "planning", "code-review", "methodology"]
+    }
+  ]
+}

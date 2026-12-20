@@ -1,0 +1,18 @@
+{
+  "name": "niro-dna",
+  "owner": {
+    "name": "Issam Kilani",
+    "url": "https://github.com/Lalizatech"
+  },
+  "description": "Issam Kilani's build DNA as installable skills: canvas mascot, voice-synced captions, Darija multilingual, pitch one-pagers, token gates, the house MVP stack, approve-before-act agents, screenshot QA, Moroccan money rules.",
+  "plugins": [
+    {
+      "name": "niro-dna",
+      "source": "./",
+      "version": "2.0.0",
+      "description": "Twelve skills and one reviewer agent that make a coding agent build the way Lalizatech builds: NIRO's canvas character and voice pipeline, Darija and RTL, the concept pitch format, the token gate, the Supabase house stack, approve-before-act, the Playwright harness, Moroccan money rules and Darija docs.",
+      "category": "engineering",
+      "keywords": ["darija", "morocco", "portfolio", "canvas", "elevenlabs", "supabase", "playwright", "design-tokens"]
+    }
+  ]
+}
