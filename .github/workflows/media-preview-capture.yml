@@ -1,0 +1,74 @@
+name: Public product media capture
+on:
+  push:
+    branches: [media-preview-capture]
+    paths: [.github/workflows/media-preview-capture.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Install standard browser recording dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/media-capture"
+          cd "$RUNNER_TEMP/media-capture"
+          npm install --no-audit --no-fund playwright@1.57.0
+          npx playwright install chromium
+      - name: Record two public product demos without login
+        run: |
+          cd "$RUNNER_TEMP/media-capture"
+          mkdir -p output 
+          cat > capture.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          const path=require('path');
+          async function record(browser,name,url){
+            const dir=path.resolve('recordings',name);
+            fs.mkdirSync(dir,{recursive:true});
+            const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,recordVideo:{dir,size:{width:1440,height:900}},acceptDownloads:false});
+            const page=await ctx.newPage();
+            const video=page.video();
+            try{
+              const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:25000});
+              if(!response||response.status()>=400)throw new Error('HTTP '+response?.status());
+              await page.waitForTimeout(1800);
+              const title=await page.title();
+              if(/denied|not found|captcha|sign in/i.test(title))throw new Error('Unexpected page: '+title);
+              if(name==='niro'){
+                const skip=page.getByRole('button',{name:/skip/i}).first();
+                if(await skip.isVisible().catch(()=>false))await skip.click({timeout:2000}).catch(()=>{});
+              }
+              await page.waitForTimeout(1000);
+              for(let i=0;i<9;i++){await page.mouse.wheel(0,175);await page.waitForTimeout(285);}
+              await page.waitForTimeout(1400);
+              for(let i=0;i<5;i++){await page.mouse.wheel(0,220);await page.waitForTimeout(240);}
+              await page.waitForTimeout(1500);
+              await page.screenshot({path:path.resolve('output',name+'-check.png')});
+              fs.writeFileSync(path.resolve('output',name+'-metadata.json'),JSON.stringify({title,url:page.url(),status:response.status(),capture:'Public website recorded in a clean browser; no login or personal information supplied'},null,2));
+              await ctx.close();
+              await video.saveAs(path.resolve('output',name+'.webm'));
+              console.log('Recorded',name,title);
+            }catch(error){
+              await ctx.close().catch(()=>{});
+              fs.writeFileSync(path.resolve('output',name+'-error.txt'),String(error));
+              console.error(name,error.message);
+            }
+          }
+          (async()=>{
+            const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+            await record(browser,'titanagent','https://titanagent-production.up.railway.app/');
+            await record(browser,'niro','https://issam-niro-portfolio.vercel.app/');
+            await browser.close();
+            if(!fs.existsSync('output/titanagent.webm')||!fs.existsSync('output/niro.webm')) process.exitCode=1;
+          })();
+          JS
+          node capture.cjs
+      - name: Save short-lived public page footage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-product-footage
+          path: ${{ runner.temp }}/media-capture/output/
+          retention-days: 1
